@@ -1,3 +1,5 @@
+import gleam/list
+import gleam/string
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
@@ -13,16 +15,67 @@ pub type CareerDescriptionProps {
 }
 
 pub fn view(props: CareerDescriptionProps) -> Element(a) {
-  html.div([attribute.class("relative mb-8")], [
-    html.h3([attribute.class("text-xl font-semibold")], [
-      html.text(props.position),
-    ]),
-    html.div([attribute.class("flex")], [
-      html.p([attribute.class("font-medium")], [
-        html.text(props.company <> " (" <> props.location <> ") -"),
-      ]),
-      html.p([attribute.class("pl-1 font-small")], [html.text(props.period)]),
-    ]),
-    html.p([attribute.class("mt-2")], [html.text(props.description)]),
-  ])
+  let company_label = case props.location {
+    "" -> props.company
+    location -> props.company <> " (" <> location <> ")"
+  }
+
+  let paragraphs =
+    props.description
+    |> string.split("\n")
+    |> list.map(fn(paragraph) { html.p([], [html.text(paragraph)]) })
+
+  html.div(
+    [
+      attribute.class(
+        "relative rounded-xl p-5 "
+        <> "bg-surface dark:bg-surface-dark "
+        <> "shadow-neu dark:shadow-dark-neu "
+        <> "transition-all duration-300",
+      ),
+    ],
+    [
+      html.span(
+        [
+          attribute.class(
+            "absolute -left-[35px] top-6 h-4 w-4 rounded-full "
+            <> "bg-primary ring-4 ring-surface dark:ring-surface-dark "
+            <> "shadow-slider dark:shadow-dark-slider",
+          ),
+        ],
+        [],
+      ),
+      html.div(
+        [attribute.class("flex flex-wrap items-center justify-between gap-2")],
+        [
+          html.h3(
+            [
+              attribute.class(
+                "text-xl font-bold text-primary-deep dark:text-primary",
+              ),
+            ],
+            [html.text(props.position)],
+          ),
+          html.span(
+            [
+              attribute.class(
+                "rounded-full px-3 py-0.5 text-xs font-semibold "
+                <> "bg-primary text-ink",
+              ),
+            ],
+            [html.text(props.period)],
+          ),
+        ],
+      ),
+      html.p(
+        [
+          attribute.class(
+            "mt-1 font-semibold text-primary-hover dark:text-primary-light",
+          ),
+        ],
+        [html.text(company_label)],
+      ),
+      html.div([attribute.class("mt-3 space-y-2")], paragraphs),
+    ],
+  )
 }

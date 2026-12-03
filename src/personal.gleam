@@ -40,10 +40,8 @@ pub fn view(model: Model) -> Element(Msg) {
     [
       attribute.class(
         case model.dark_mode {
-          True ->
-            "dark bg-gray-800 bg-gradient-to-br from-bg-gray-800 to-gray-900"
-          False ->
-            "light bg-gray-200 bg-gradient-to-br from-bg-gray-100 to-gray-200"
+          True -> "dark bg-surface-dark"
+          False -> "light bg-surface"
         }
         <> " transition-all duration-300 min-h-screen",
       ),
@@ -53,7 +51,7 @@ pub fn view(model: Model) -> Element(Msg) {
         [
           attribute.class(
             "max-w-[1080px] min-h-screen flex flex-col mx-auto w-full p-4 "
-            <> "text-gray-600 dark:text-gray-300",
+            <> "text-ink-muted dark:text-ink-dark-muted",
           ),
         ],
         [navbar.view(navbar_props), about.view(), footer.view()],

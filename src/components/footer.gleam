@@ -10,11 +10,21 @@ pub fn view() -> Element(a) {
         [
           attribute.class(
             "flex items-center justify-center text-sm "
-            <> "text-gray-800 "
-            <> "dark:text-gray-200",
+            <> "text-ink-muted "
+            <> "dark:text-ink-dark-muted",
           ),
         ],
-        [element.text("Made with Lustre")],
+        [
+          element.text("Made with "),
+          html.span(
+            [
+              attribute.class(
+                "ml-1 font-semibold text-primary-deep dark:text-primary",
+              ),
+            ],
+            [element.text("Lustre")],
+          ),
+        ],
       ),
     ]),
   ])

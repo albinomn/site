@@ -15,9 +15,9 @@
     background: transparent;
 }
 
-/* Default Light Mode Scrollbar Thumb (gray-800) */
+/* Default Light Mode Scrollbar Thumb */
 .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: #6b7280;
+    background-color: rgba(30, 158, 84, 0.65);
     border-radius: 10px;
 }
 
@@ -26,8 +26,8 @@
     display: none;
 }
 
-/* Dark Mode Scrollbar Thumb (gray-200) */
+/* Dark Mode Scrollbar Thumb */
 .dark .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: #d1d5db; /* Tailwind gray-200 */
+    background-color: rgba(46, 204, 113, 0.7);
 }
 }
