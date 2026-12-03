@@ -9,7 +9,7 @@ fn is_dev() -> Bool
 pub fn view() -> Element(a) {
   let image_src = case is_dev() {
     True -> "https://albinomn.github.io/site/static/eu.webp"
-    False -> "/site/static/eu.webp"
+    False -> "./static/eu.webp"
   }
 
   html.div([], [

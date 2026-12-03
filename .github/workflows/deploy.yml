@@ -30,6 +30,7 @@ jobs:
       - name: Copy static files to dist
         run: |
           cp index.html dist/index.html
+          cp CNAME dist/CNAME
           cp -r static dist/static
       - name: Setup pages
         uses: actions/configure-pages@v5
