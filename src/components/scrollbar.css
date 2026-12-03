@@ -15,9 +15,9 @@
     background: transparent;
 }
 
-/* Default Light Mode Scrollbar Thumb */
+/* Default Light Mode Scrollbar Thumb (Nephritis) */
 .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: rgba(30, 158, 84, 0.65);
+    background-color: #27ae60;
     border-radius: 10px;
 }
 
@@ -26,8 +26,8 @@
     display: none;
 }
 
-/* Dark Mode Scrollbar Thumb */
+/* Dark Mode Scrollbar Thumb (Emerald) */
 .dark .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: rgba(46, 204, 113, 0.7);
+    background-color: #2ecc71;
 }
 }

@@ -4,29 +4,34 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary: #2ecc71;
-  --color-primary-hover: #14783e;
-  --color-primary-deep: #0e5c31;
-  --color-primary-light: #6ee7a0;
-  --color-primary-tint: #c6ebd6;
-  --color-primary-tint-dark: #173626;
+  /* Flat UI Palette v1 (https://flatuicolors.com/palette/defo) */
+  --color-turquoise: #1abc9c;
+  --color-green-sea: #16a085;
+  --color-emerald: #2ecc71;
+  --color-nephritis: #27ae60;
+  --color-peter-river: #3498db;
+  --color-belize-hole: #2980b9;
+  --color-amethyst: #9b59b6;
+  --color-wisteria: #8e44ad;
+  --color-wet-asphalt: #34495e;
+  --color-midnight-blue: #2c3e50;
+  --color-sun-flower: #f1c40f;
+  --color-orange: #f39c12;
+  --color-carrot: #e67e22;
+  --color-pumpkin: #d35400;
+  --color-alizarin: #e74c3c;
+  --color-pomegranate: #c0392b;
+  --color-clouds: #ecf0f1;
+  --color-silver: #bdc3c7;
+  --color-concrete: #95a5a6;
+  --color-asbestos: #7f8c8d;
 
-  --color-surface: #d4ebd9;
-  --color-surface-dark: #12211a;
-
-  --color-ink: #0f291e;
-  --color-ink-muted: #1f4d38;
-  --color-ink-dark: #eafaf1;
-  --color-ink-dark-muted: #8fd4b2;
-
-  --shadow-neu: 6px 6px 13px rgba(20, 120, 62, 0.24), -6px -6px 13px rgba(232, 250, 238, 0.98);
-  --shadow-neu-inner: inset 4px 4px 8px rgba(20, 120, 62, 0.26), inset -4px -4px 8px rgba(232, 250, 238, 0.98);
-  --shadow-neu-primary: 5px 5px 10px rgba(14, 92, 49, 0.28), -4px -4px 10px rgba(232, 250, 238, 0.9);
-  --shadow-neu-primary-inner: inset 3px 3px 6px rgba(14, 92, 49, 0.38), inset -3px -3px 6px rgba(110, 231, 160, 0.5);
-  --shadow-dark-neu: 6px 6px 13px rgba(3, 18, 10, 0.82), -5px -5px 11px rgba(46, 204, 113, 0.16);
-  --shadow-dark-neu-inner: inset 4px 4px 8px rgba(3, 18, 10, 0.85), inset -3px -3px 7px rgba(46, 204, 113, 0.16);
-  --shadow-neu-switch: inset 3px 3px 6px rgba(20, 120, 62, 0.26), inset -3px -3px 6px rgba(232, 250, 238, 0.98);
-  --shadow-dark-neu-switch: inset 3px 3px 6px rgba(3, 18, 10, 0.85), inset -3px -3px 6px rgba(46, 204, 113, 0.18);
-  --shadow-slider: 2px 2px 5px rgba(14, 92, 49, 0.3), -2px -2px 5px rgba(232, 250, 238, 0.95);
-  --shadow-dark-slider: 2px 2px 5px rgba(3, 18, 10, 0.8), -2px -2px 5px rgba(46, 204, 113, 0.26);
+  /* Neumorphism shadows derived from Clouds/Silver (light) and Midnight Blue/Wet Asphalt (dark) */
+  --shadow-neu: 6px 6px 12px rgba(189, 195, 199, 0.8), -6px -6px 12px rgba(255, 255, 255, 0.95);
+  --shadow-neu-inner: inset 4px 4px 8px rgba(189, 195, 199, 0.85), inset -4px -4px 8px rgba(255, 255, 255, 0.95);
+  --shadow-dark-neu: 6px 6px 12px rgba(26, 37, 48, 0.8), -5px -5px 10px rgba(58, 82, 106, 0.55);
+  --shadow-dark-neu-inner: inset 4px 4px 8px rgba(26, 37, 48, 0.85), inset -3px -3px 7px rgba(58, 82, 106, 0.55);
+  --shadow-neu-switch: inset 3px 3px 6px rgba(189, 195, 199, 0.85), inset -3px -3px 6px rgba(255, 255, 255, 0.95);
+  --shadow-dark-neu-switch: inset 3px 3px 6px rgba(26, 37, 48, 0.85), inset -3px -3px 6px rgba(58, 82, 106, 0.55);
+  --shadow-slider: 2px 2px 5px rgba(127, 140, 141, 0.45), -2px -2px 5px rgba(255, 255, 255, 0.9);
 }

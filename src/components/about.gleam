@@ -22,7 +22,7 @@ pub fn view() -> Element(a) {
         [
           attribute.class(
             "p-5 mt-3 md:mt-0 md:max-h-72 custom-scrollbar rounded-xl "
-            <> "bg-surface dark:bg-surface-dark "
+            <> "bg-clouds dark:bg-midnight-blue "
             <> "shadow-neu dark:shadow-dark-neu",
           ),
         ],
@@ -30,7 +30,7 @@ pub fn view() -> Element(a) {
           html.h2(
             [
               attribute.class(
-                "font-bold text-2xl text-primary-deep dark:text-primary",
+                "font-bold text-2xl text-nephritis dark:text-emerald",
               ),
             ],
             [element.text("Hey there!")],
@@ -39,7 +39,7 @@ pub fn view() -> Element(a) {
             html.p(
               [
                 attribute.class(
-                  "font-bold inline text-lg text-primary-hover dark:text-primary-light",
+                  "font-bold inline text-lg text-green-sea dark:text-turquoise",
                 ),
               ],
               [element.text("I’m Albino")],
