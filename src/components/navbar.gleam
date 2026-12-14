@@ -67,7 +67,7 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
               html.span(
                 [
                   attribute.class(
-                    "absolute h-[2px] w-full bg-ink dark:bg-chalk rounded-full transition-all duration-300 ease-in-out "
+                    "absolute h-[2px] w-full bg-leaf-deep dark:bg-brand rounded-full transition-all duration-300 ease-in-out "
                     <> "origin-[left_center] "
                     <> "peer-checked:rotate-45 peer-checked:-translate-y-[3px]",
                   ),
@@ -77,7 +77,7 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
               html.span(
                 [
                   attribute.class(
-                    "absolute h-[2px] w-full bg-ink dark:bg-chalk rounded-full left-0 transition-all rotate-0 duration-300 ease-in-out "
+                    "absolute h-[2px] w-full bg-leaf-deep dark:bg-brand rounded-full left-0 transition-all rotate-0 duration-300 ease-in-out "
                     <> "top-1/2 -translate-y-1/2 origin-[left_center] "
                     <> "peer-checked:opacity-0 peer-checked:w-0",
                   ),
@@ -87,7 +87,7 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
               html.span(
                 [
                   attribute.class(
-                    "absolute h-[2px] w-full bg-ink dark:bg-chalk rounded-full transition-all duration-300 ease-in-out "
+                    "absolute h-[2px] w-full bg-leaf-deep dark:bg-brand rounded-full transition-all duration-300 ease-in-out "
                     <> "top-full -translate-y-full origin-[left_center] "
                     <> "peer-checked:-rotate-45 peer-checked:-translate-y-[3px]",
                   ),
