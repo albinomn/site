@@ -1,6 +1,8 @@
 import components/about
 import components/footer
+import components/log
 import components/navbar
+import gleam/list
 import lustre
 import lustre/attribute
 import lustre/element.{type Element}
@@ -11,12 +13,31 @@ pub type Msg {
   ToggleMobileMenu
 }
 
+pub type Page {
+  Home
+  Log
+}
+
+@external(javascript, "./personal_ffi.mjs", "current_path")
+fn current_path() -> String
+
+pub fn page_for_path(path: String) -> Page {
+  case list.contains(["/log", "/log/", "/log/index.html"], path) {
+    True -> Log
+    False -> Home
+  }
+}
+
 pub type Model {
-  Model(dark_mode: Bool, open_mobile_menu: Bool)
+  Model(page: Page, dark_mode: Bool, open_mobile_menu: Bool)
 }
 
 pub fn init(_) -> Model {
-  Model(dark_mode: True, open_mobile_menu: False)
+  Model(
+    page: page_for_path(current_path()),
+    dark_mode: True,
+    open_mobile_menu: False,
+  )
 }
 
 pub fn update(model: Model, msg: Msg) -> Model {
@@ -32,9 +53,15 @@ pub fn view(model: Model) -> Element(Msg) {
     navbar.new(
       model.dark_mode,
       model.open_mobile_menu,
+      model.page == Log,
       ToggleDarkMode,
       ToggleMobileMenu,
     )
+
+  let page_content = case model.page {
+    Home -> [about.view(), footer.view()]
+    Log -> [log.view(), footer.view()]
+  }
 
   html.div(
     [
@@ -54,7 +81,7 @@ pub fn view(model: Model) -> Element(Msg) {
             <> "text-ink dark:text-chalk",
           ),
         ],
-        [navbar.view(navbar_props), about.view(), footer.view()],
+        [navbar.view(navbar_props), ..page_content],
       ),
     ],
   )

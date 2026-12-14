@@ -1,15 +1,6 @@
 
 @layer base {
-  /* Page scrollbar */
-  html {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-leaf) var(--color-mist);
-  }
-
-  html:has(.dark) {
-    scrollbar-color: var(--color-brand) var(--color-forest);
-  }
-
+  /* Page scrollbar — WebKit/Blink (Chrome, Edge, Safari) */
   html::-webkit-scrollbar {
     width: 12px;
   }
@@ -28,6 +19,14 @@
     background-color: var(--color-leaf-deep);
   }
 
+  html::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  html::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
   html:has(.dark)::-webkit-scrollbar-track {
     background: var(--color-forest);
   }
@@ -41,11 +40,21 @@
     background-color: var(--color-leaf-bright);
   }
 
+  /* Page scrollbar — Firefox */
+  @supports (-moz-appearance: none) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-leaf) var(--color-mist);
+    }
+
+    html:has(.dark) {
+      scrollbar-color: var(--color-brand) var(--color-forest);
+    }
+  }
+
   /* Inner scroll areas, such as the about card */
   .custom-scrollbar {
     overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-leaf) transparent;
   }
 
   .custom-scrollbar::-webkit-scrollbar {
@@ -65,8 +74,8 @@
     background-color: var(--color-leaf-deep);
   }
 
-  .dark .custom-scrollbar {
-    scrollbar-color: var(--color-brand) transparent;
+  .custom-scrollbar::-webkit-scrollbar-button {
+    display: none;
   }
 
   .dark .custom-scrollbar::-webkit-scrollbar-thumb {
@@ -77,7 +86,15 @@
     background-color: var(--color-leaf-bright);
   }
 
-  .custom-scrollbar::-webkit-scrollbar-button {
-    display: none;
+  /* Inner scrollbar — Firefox */
+  @supports (-moz-appearance: none) {
+    .custom-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-leaf) transparent;
+    }
+
+    .dark .custom-scrollbar {
+      scrollbar-color: var(--color-brand) transparent;
+    }
   }
 }

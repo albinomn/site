@@ -5,16 +5,23 @@ import lustre/element/svg
 import lustre/event
 
 pub opaque type NavbarProps(msg) {
-  NavbarProps(toggle_dark: msg, toggle_menu: msg, dark: Bool, open_menu: Bool)
+  NavbarProps(
+    toggle_dark: msg,
+    toggle_menu: msg,
+    dark: Bool,
+    open_menu: Bool,
+    log_page: Bool,
+  )
 }
 
 pub fn new(
   dark: Bool,
   open_menu: Bool,
+  log_page: Bool,
   toggle_dark: msg,
   toggle_menu: msg,
 ) -> NavbarProps(msg) {
-  NavbarProps(toggle_dark, toggle_menu, dark, open_menu)
+  NavbarProps(toggle_dark, toggle_menu, dark, open_menu, log_page)
 }
 
 pub fn view(props: NavbarProps(msg)) -> Element(msg) {
@@ -29,7 +36,18 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
     ],
     [
       // Logo section
-      html.div([attribute.class("flex justify-between items-center")], [
+      html.div([attribute.class("flex justify-between items-center gap-4")], [
+        html.a(
+          [
+            attribute.href("/"),
+            attribute.class(
+              "text-xl font-bold text-leaf-deep dark:text-brand "
+              <> "hover:text-forest dark:hover:text-leaf-bright "
+              <> "transition-colors",
+            ),
+          ],
+          [element.text("AMN")],
+        ),
         html.label(
           [attribute.class("w-10 h-7 cursor-pointer md:hidden relative ")],
           [
@@ -105,10 +123,14 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
               //   ],
               //   [icon.github_logo([attribute.class("w-2")])],
               // ),
-              html.button(
+              html.a(
                 [
+                  attribute.href(case props.log_page {
+                    True -> "/"
+                    False -> "/log"
+                  }),
                   attribute.class(
-                    "rounded-xl py-1.5 px-5 uppercase mt-5 md:mt-0 cursor-pointer font-semibold "
+                    "flex items-center justify-center rounded-xl py-1.5 px-5 uppercase mt-5 md:mt-0 cursor-pointer font-semibold "
                     <> "bg-paper dark:bg-pine "
                     <> "text-leaf-deep dark:text-brand "
                     <> "hover:text-forest dark:hover:text-leaf-bright "
@@ -117,7 +139,12 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
                     <> "transition-all w-full",
                   ),
                 ],
-                [element.text("Log")],
+                [
+                  element.text(case props.log_page {
+                    True -> "Home"
+                    False -> "Log"
+                  }),
+                ],
               ),
               html.label(
                 [
