@@ -2,7 +2,7 @@
 @layer base {
   .custom-scrollbar {
     overflow-y: auto;
-    scrollbar-color: var(--scrollbar-thumb) transparent; /* Thumb visible, track transparent */
+    scrollbar-color: var(--color-leaf) transparent; /* Thumb visible, track transparent */
 }
 
 /* WebKit (Chrome, Safari, Edge) */
@@ -15,9 +15,9 @@
     background: transparent;
 }
 
-/* Default Light Mode Scrollbar Thumb (Nephritis) */
+/* Default Light Mode Scrollbar Thumb (Leaf) */
 .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: #27ae60;
+    background-color: var(--color-leaf);
     border-radius: 10px;
 }
 
@@ -26,8 +26,12 @@
     display: none;
 }
 
-/* Dark Mode Scrollbar Thumb (Emerald) */
+/* Dark Mode Scrollbar Thumb (Brand) */
+.dark .custom-scrollbar {
+    scrollbar-color: var(--color-brand) transparent;
+}
+
 .dark .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: #2ecc71;
+    background-color: var(--color-brand);
 }
 }

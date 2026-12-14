@@ -10,8 +10,8 @@ pub fn view() -> Element(a) {
         [
           attribute.class(
             "flex items-center justify-center text-sm "
-            <> "text-asbestos "
-            <> "dark:text-concrete",
+            <> "text-moss "
+            <> "dark:text-sage",
           ),
         ],
         [
@@ -19,7 +19,7 @@ pub fn view() -> Element(a) {
           html.span(
             [
               attribute.class(
-                "ml-1 font-semibold text-nephritis dark:text-emerald",
+                "ml-1 font-semibold text-leaf-deep dark:text-brand",
               ),
             ],
             [element.text("Lustre")],

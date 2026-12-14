@@ -33,7 +33,7 @@ pub fn view(
     True -> element.none()
     False ->
       html.span(
-        [attribute.class("absolute left-[6px] top-0 h-8 w-1 bg-emerald")],
+        [attribute.class("absolute left-[6px] top-0 h-8 w-1 bg-brand")],
         [],
       )
   }
@@ -42,7 +42,7 @@ pub fn view(
     True -> element.none()
     False ->
       html.span(
-        [attribute.class("absolute left-[6px] top-8 bottom-0 w-1 bg-emerald")],
+        [attribute.class("absolute left-[6px] top-8 bottom-0 w-1 bg-brand")],
         [],
       )
   }
@@ -64,7 +64,7 @@ pub fn view(
         [
           attribute.class(
             "absolute left-0 top-6 z-10 h-4 w-4 rounded-full "
-            <> "bg-emerald ring-4 ring-clouds dark:ring-midnight-blue "
+            <> "bg-brand ring-4 ring-mist dark:ring-forest "
             <> "shadow-slider dark:shadow-none",
           ),
         ],
@@ -74,7 +74,7 @@ pub fn view(
         [
           attribute.class(
             "rounded-xl p-5 "
-            <> "bg-clouds dark:bg-midnight-blue "
+            <> "bg-paper dark:bg-pine "
             <> "shadow-neu dark:shadow-dark-neu "
             <> "transition-all duration-300",
           ),
@@ -90,7 +90,7 @@ pub fn view(
               html.h3(
                 [
                   attribute.class(
-                    "text-xl font-bold text-nephritis dark:text-emerald",
+                    "text-xl font-bold text-leaf-deep dark:text-brand",
                   ),
                 ],
                 [html.text(props.position)],
@@ -99,7 +99,7 @@ pub fn view(
                 [
                   attribute.class(
                     "rounded-full px-3 py-0.5 text-xs font-semibold "
-                    <> "bg-emerald text-midnight-blue",
+                    <> "bg-brand text-forest",
                   ),
                 ],
                 [html.text(props.period)],
@@ -109,7 +109,7 @@ pub fn view(
           html.p(
             [
               attribute.class(
-                "mt-1 font-semibold text-green-sea dark:text-turquoise",
+                "mt-1 font-semibold text-moss dark:text-leaf-bright",
               ),
             ],
             [html.text(company_label)],

@@ -16,7 +16,7 @@ pub type Model {
 }
 
 pub fn init(_) -> Model {
-  Model(dark_mode: False, open_mobile_menu: False)
+  Model(dark_mode: True, open_mobile_menu: False)
 }
 
 pub fn update(model: Model, msg: Msg) -> Model {
@@ -40,8 +40,8 @@ pub fn view(model: Model) -> Element(Msg) {
     [
       attribute.class(
         case model.dark_mode {
-          True -> "dark bg-midnight-blue"
-          False -> "light bg-clouds"
+          True -> "dark bg-forest"
+          False -> "light bg-mist"
         }
         <> " transition-all duration-300 min-h-screen",
       ),
@@ -51,7 +51,7 @@ pub fn view(model: Model) -> Element(Msg) {
         [
           attribute.class(
             "max-w-[1080px] min-h-screen flex flex-col mx-auto w-full p-4 "
-            <> "text-wet-asphalt dark:text-silver",
+            <> "text-ink dark:text-chalk",
           ),
         ],
         [navbar.view(navbar_props), about.view(), footer.view()],

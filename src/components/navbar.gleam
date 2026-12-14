@@ -22,7 +22,7 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
     [
       attribute.class(
         "w-full rounded-xl p-4 md:flex md:justify-between md:items-center "
-        <> "bg-clouds dark:bg-midnight-blue "
+        <> "bg-paper dark:bg-pine "
         <> "shadow-neu dark:shadow-dark-neu "
         <> "transition-all duration-300",
       ),
@@ -42,7 +42,7 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
             html.span(
               [
                 attribute.class(
-                  "absolute h-[2px] w-full bg-midnight-blue dark:bg-clouds rounded-full transition-all duration-300 ease-in-out "
+                  "absolute h-[2px] w-full bg-ink dark:bg-chalk rounded-full transition-all duration-300 ease-in-out "
                   <> "origin-[left_center] "
                   <> "peer-checked:rotate-45 peer-checked:-translate-y-[3px]",
                 ),
@@ -52,7 +52,7 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
             html.span(
               [
                 attribute.class(
-                  "absolute h-[2px] w-full bg-midnight-blue dark:bg-clouds rounded-full left-0 transition-all rotate-0 duration-300 ease-in-out "
+                  "absolute h-[2px] w-full bg-ink dark:bg-chalk rounded-full left-0 transition-all rotate-0 duration-300 ease-in-out "
                   <> "top-1/2 -translate-y-1/2 origin-[left_center] "
                   <> "peer-checked:opacity-0 peer-checked:w-0",
                 ),
@@ -62,7 +62,7 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
             html.span(
               [
                 attribute.class(
-                  "absolute h-[2px] w-full bg-midnight-blue dark:bg-clouds rounded-full transition-all duration-300 ease-in-out "
+                  "absolute h-[2px] w-full bg-ink dark:bg-chalk rounded-full transition-all duration-300 ease-in-out "
                   <> "top-full -translate-y-full origin-[left_center] "
                   <> "peer-checked:-rotate-45 peer-checked:-translate-y-[3px]",
                 ),
@@ -84,8 +84,8 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
             [
               attribute.class(
                 "md:gap-4 md:flex md:h-12 font-medium "
-                <> "text-midnight-blue "
-                <> "dark:text-clouds "
+                <> "text-ink "
+                <> "dark:text-chalk "
                 <> "transition-all duration-300 md:overflow-visible "
                 <> case props.open_menu {
                   True -> "h-12"
@@ -109,9 +109,9 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
                 [
                   attribute.class(
                     "rounded-xl py-1.5 px-5 uppercase mt-5 md:mt-0 cursor-pointer font-semibold "
-                    <> "bg-clouds dark:bg-midnight-blue "
-                    <> "text-nephritis dark:text-emerald "
-                    <> "hover:text-green-sea dark:hover:text-turquoise "
+                    <> "bg-paper dark:bg-pine "
+                    <> "text-leaf-deep dark:text-brand "
+                    <> "hover:text-forest dark:hover:text-leaf-bright "
                     <> "shadow-neu active:shadow-neu-inner "
                     <> "dark:shadow-dark-neu dark:active:shadow-dark-neu-inner "
                     <> "transition-all w-full",
@@ -134,7 +134,7 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
                     [
                       attribute.class(
                         "h-[32px] w-[64px] p-[2px] overflow-hidden rounded-full "
-                        <> "bg-clouds dark:bg-midnight-blue "
+                        <> "bg-paper dark:bg-pine "
                         <> "shadow-neu-switch "
                         <> "dark:shadow-dark-neu-switch",
                       ),
@@ -152,7 +152,7 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
                         [
                           attribute.class(
                             "top-0 left-0 h-full w-[28px] rounded-full "
-                            <> "bg-clouds dark:bg-wet-asphalt "
+                            <> "bg-paper dark:bg-moss "
                             <> "shadow-slider dark:shadow-none "
                             <> "transition-all duration-[350ms] "
                             <> case props.dark {
@@ -165,11 +165,11 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
                           case props.dark {
                             True ->
                               moon_icon([
-                                attribute.class("text-emerald p-1 w-full"),
+                                attribute.class("text-brand p-1 w-full"),
                               ])
                             False ->
                               sun_icon([
-                                attribute.class("text-nephritis p-1 w-full"),
+                                attribute.class("text-leaf-deep p-1 w-full"),
                               ])
                           },
                         ],

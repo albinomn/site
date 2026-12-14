@@ -4,34 +4,28 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Flat UI Palette v1 (https://flatuicolors.com/palette/defo) */
-  --color-turquoise: #1abc9c;
-  --color-green-sea: #16a085;
-  --color-emerald: #2ecc71;
-  --color-nephritis: #27ae60;
-  --color-peter-river: #3498db;
-  --color-belize-hole: #2980b9;
-  --color-amethyst: #9b59b6;
-  --color-wisteria: #8e44ad;
-  --color-wet-asphalt: #34495e;
-  --color-midnight-blue: #2c3e50;
-  --color-sun-flower: #f1c40f;
-  --color-orange: #f39c12;
-  --color-carrot: #e67e22;
-  --color-pumpkin: #d35400;
-  --color-alizarin: #e74c3c;
-  --color-pomegranate: #c0392b;
-  --color-clouds: #ecf0f1;
-  --color-silver: #bdc3c7;
-  --color-concrete: #95a5a6;
-  --color-asbestos: #7f8c8d;
+  /* Forest palette anchors */
+  --color-brand: #2ecc71;
+  --color-leaf: #429966;
+  --color-moss: #406650;
+  --color-pine: #2a332e;
+  --color-forest: #27332c;
 
-  /* Neumorphism shadows derived from Clouds/Silver (light) and Midnight Blue/Wet Asphalt (dark) */
-  --shadow-neu: 6px 6px 12px rgba(189, 195, 199, 0.8), -6px -6px 12px rgba(255, 255, 255, 0.95);
-  --shadow-neu-inner: inset 4px 4px 8px rgba(189, 195, 199, 0.85), inset -4px -4px 8px rgba(255, 255, 255, 0.95);
-  --shadow-dark-neu: 6px 6px 12px rgba(26, 37, 48, 0.8), -5px -5px 10px rgba(58, 82, 106, 0.55);
-  --shadow-dark-neu-inner: inset 4px 4px 8px rgba(26, 37, 48, 0.85), inset -3px -3px 7px rgba(58, 82, 106, 0.55);
-  --shadow-neu-switch: inset 3px 3px 6px rgba(189, 195, 199, 0.85), inset -3px -3px 6px rgba(255, 255, 255, 0.95);
-  --shadow-dark-neu-switch: inset 3px 3px 6px rgba(26, 37, 48, 0.85), inset -3px -3px 6px rgba(58, 82, 106, 0.55);
-  --shadow-slider: 2px 2px 5px rgba(127, 140, 141, 0.45), -2px -2px 5px rgba(255, 255, 255, 0.9);
+  /* Derived tints and shades for contrast and light mode */
+  --color-leaf-deep: #267a4b;
+  --color-leaf-bright: #6fbf8e;
+  --color-mist: #dce7df;
+  --color-paper: #e4ede7;
+  --color-ink: #1e2a22;
+  --color-chalk: #e6f0e9;
+  --color-sage: #a9c4b2;
+
+  /* Neumorphism shadows derived from Mist/Moss (light) and Pine/Forest (dark) */
+  --shadow-neu: 6px 6px 12px rgba(146, 170, 155, 0.65), -4px -4px 8px rgba(255, 255, 255, 1), -10px -10px 20px rgba(255, 255, 255, 0.7);
+  --shadow-neu-inner: inset 4px 4px 8px rgba(146, 170, 155, 0.75), inset -4px -4px 8px rgba(255, 255, 255, 0.95);
+  --shadow-dark-neu: 6px 6px 12px rgba(15, 21, 17, 0.8), -5px -5px 10px rgba(64, 89, 74, 0.5);
+  --shadow-dark-neu-inner: inset 4px 4px 8px rgba(15, 21, 17, 0.85), inset -3px -3px 7px rgba(64, 89, 74, 0.5);
+  --shadow-neu-switch: inset 3px 3px 6px rgba(146, 170, 155, 0.8), inset -3px -3px 6px rgba(255, 255, 255, 0.95);
+  --shadow-dark-neu-switch: inset 3px 3px 6px rgba(15, 21, 17, 0.85), inset -3px -3px 6px rgba(64, 89, 74, 0.5);
+  --shadow-slider: 2px 2px 5px rgba(64, 102, 80, 0.35), -2px -2px 5px rgba(255, 255, 255, 0.9);
 }

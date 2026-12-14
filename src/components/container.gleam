@@ -10,8 +10,8 @@ pub fn view(children: ContainerProps(a)) -> Element(a) {
     [
       attribute.class(
         "mt-3 min-h-12 w-full rounded-xl p-4 "
-        <> "bg-clouds dark:bg-midnight-blue "
-        <> "shadow-neu dark:shadow-dark-neu text-asbestos dark:text-concrete "
+        <> "bg-paper dark:bg-pine "
+        <> "shadow-neu dark:shadow-dark-neu text-moss dark:text-sage "
         <> "transition-all duration-300",
       ),
     ],
