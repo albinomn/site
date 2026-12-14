@@ -1,37 +1,83 @@
 
 @layer base {
+  /* Page scrollbar */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-leaf) var(--color-mist);
+  }
+
+  html:has(.dark) {
+    scrollbar-color: var(--color-brand) var(--color-forest);
+  }
+
+  html::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: var(--color-mist);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background-color: var(--color-leaf);
+    border: 3px solid var(--color-mist);
+    border-radius: 999px;
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-leaf-deep);
+  }
+
+  html:has(.dark)::-webkit-scrollbar-track {
+    background: var(--color-forest);
+  }
+
+  html:has(.dark)::-webkit-scrollbar-thumb {
+    background-color: var(--color-brand);
+    border-color: var(--color-forest);
+  }
+
+  html:has(.dark)::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-leaf-bright);
+  }
+
+  /* Inner scroll areas, such as the about card */
   .custom-scrollbar {
     overflow-y: auto;
-    scrollbar-color: var(--color-leaf) transparent; /* Thumb visible, track transparent */
-}
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-leaf) transparent;
+  }
 
-/* WebKit (Chrome, Safari, Edge) */
-.custom-scrollbar::-webkit-scrollbar {
-    width: 4px;
-}
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
 
-/* Hide Scrollbar Track */
-.custom-scrollbar::-webkit-scrollbar-track {
+  .custom-scrollbar::-webkit-scrollbar-track {
     background: transparent;
-}
+  }
 
-/* Default Light Mode Scrollbar Thumb (Leaf) */
-.custom-scrollbar::-webkit-scrollbar-thumb {
+  .custom-scrollbar::-webkit-scrollbar-thumb {
     background-color: var(--color-leaf);
-    border-radius: 10px;
-}
+    border-radius: 999px;
+  }
 
-/* Remove Scrollbar Arrows */
-.custom-scrollbar::-webkit-scrollbar-button {
-    display: none;
-}
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-leaf-deep);
+  }
 
-/* Dark Mode Scrollbar Thumb (Brand) */
-.dark .custom-scrollbar {
+  .dark .custom-scrollbar {
     scrollbar-color: var(--color-brand) transparent;
-}
+  }
 
-.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb {
     background-color: var(--color-brand);
-}
+  }
+
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-leaf-bright);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-button {
+    display: none;
+  }
 }
