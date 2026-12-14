@@ -41,54 +41,62 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
           [
             attribute.href("/"),
             attribute.class(
-              "text-xl font-bold text-leaf-deep dark:text-brand "
-              <> "hover:text-forest dark:hover:text-leaf-bright "
-              <> "transition-colors",
+              "text-xl md:text-2xl font-bold tracking-tight whitespace-nowrap "
+              <> "text-ink dark:text-chalk "
+              <> "hover:opacity-80 transition-opacity",
             ),
           ],
-          [element.text("AMN")],
-        ),
-        html.label(
-          [attribute.class("w-10 h-7 cursor-pointer md:hidden relative ")],
           [
-            html.input([
-              attribute.type_("checkbox"),
-              attribute.id("burguer"),
-              attribute.class("hidden peer"),
-              event.on_click(props.toggle_menu),
+            html.span([], [element.text("albinomn")]),
+            html.span([attribute.class("text-leaf-deep dark:text-brand")], [
+              element.text(".dev"),
             ]),
-            html.span(
-              [
-                attribute.class(
-                  "absolute h-[2px] w-full bg-ink dark:bg-chalk rounded-full transition-all duration-300 ease-in-out "
-                  <> "origin-[left_center] "
-                  <> "peer-checked:rotate-45 peer-checked:-translate-y-[3px]",
-                ),
-              ],
-              [],
-            ),
-            html.span(
-              [
-                attribute.class(
-                  "absolute h-[2px] w-full bg-ink dark:bg-chalk rounded-full left-0 transition-all rotate-0 duration-300 ease-in-out "
-                  <> "top-1/2 -translate-y-1/2 origin-[left_center] "
-                  <> "peer-checked:opacity-0 peer-checked:w-0",
-                ),
-              ],
-              [],
-            ),
-            html.span(
-              [
-                attribute.class(
-                  "absolute h-[2px] w-full bg-ink dark:bg-chalk rounded-full transition-all duration-300 ease-in-out "
-                  <> "top-full -translate-y-full origin-[left_center] "
-                  <> "peer-checked:-rotate-45 peer-checked:-translate-y-[3px]",
-                ),
-              ],
-              [],
-            ),
           ],
         ),
+        html.div([attribute.class("flex items-center gap-3 md:hidden")], [
+          theme_toggle(props),
+          html.label(
+            [attribute.class("w-10 h-7 cursor-pointer md:hidden relative ")],
+            [
+              html.input([
+                attribute.type_("checkbox"),
+                attribute.id("burguer"),
+                attribute.class("hidden peer"),
+                event.on_click(props.toggle_menu),
+              ]),
+              html.span(
+                [
+                  attribute.class(
+                    "absolute h-[2px] w-full bg-ink dark:bg-chalk rounded-full transition-all duration-300 ease-in-out "
+                    <> "origin-[left_center] "
+                    <> "peer-checked:rotate-45 peer-checked:-translate-y-[3px]",
+                  ),
+                ],
+                [],
+              ),
+              html.span(
+                [
+                  attribute.class(
+                    "absolute h-[2px] w-full bg-ink dark:bg-chalk rounded-full left-0 transition-all rotate-0 duration-300 ease-in-out "
+                    <> "top-1/2 -translate-y-1/2 origin-[left_center] "
+                    <> "peer-checked:opacity-0 peer-checked:w-0",
+                  ),
+                ],
+                [],
+              ),
+              html.span(
+                [
+                  attribute.class(
+                    "absolute h-[2px] w-full bg-ink dark:bg-chalk rounded-full transition-all duration-300 ease-in-out "
+                    <> "top-full -translate-y-full origin-[left_center] "
+                    <> "peer-checked:-rotate-45 peer-checked:-translate-y-[3px]",
+                  ),
+                ],
+                [],
+              ),
+            ],
+          ),
+        ]),
       ]),
       // Links section
       html.div(
@@ -101,7 +109,7 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
           html.div(
             [
               attribute.class(
-                "md:gap-4 md:flex md:h-12 font-medium "
+                "flex items-center md:gap-4 md:h-12 font-medium "
                 <> "text-ink "
                 <> "dark:text-chalk "
                 <> "transition-all duration-300 md:overflow-visible "
@@ -130,7 +138,7 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
                     False -> "/log"
                   }),
                   attribute.class(
-                    "flex items-center justify-center rounded-xl py-1.5 px-5 uppercase mt-5 md:mt-0 cursor-pointer font-semibold "
+                    "flex items-center justify-center rounded-xl py-1.5 px-5 uppercase cursor-pointer font-semibold "
                     <> "bg-paper dark:bg-pine "
                     <> "text-leaf-deep dark:text-brand "
                     <> "hover:text-forest dark:hover:text-leaf-bright "
@@ -146,71 +154,66 @@ pub fn view(props: NavbarProps(msg)) -> Element(msg) {
                   }),
                 ],
               ),
-              html.label(
-                [
-                  attribute.class(
-                    "md:flex md:items-center cursor-pointer "
-                    <> case props.open_menu {
-                      True -> "absolute top-7 left-[70%]"
-                      _ -> ""
-                    },
-                  ),
-                ],
-                [
-                  html.div(
-                    [
-                      attribute.class(
-                        "h-[32px] w-[64px] p-[2px] overflow-hidden rounded-full "
-                        <> "bg-paper dark:bg-pine "
-                        <> "shadow-neu-switch "
-                        <> "dark:shadow-dark-neu-switch",
-                      ),
-                    ],
-                    [
-                      html.input([
-                        attribute.type_("checkbox"),
-                        attribute.name("check"),
-                        attribute.value("check"),
-                        attribute.checked(props.dark),
-                        attribute.class("hidden peer"),
-                        event.on_click(props.toggle_dark),
-                      ]),
-                      html.div(
-                        [
-                          attribute.class(
-                            "top-0 left-0 h-full w-[28px] rounded-full "
-                            <> "bg-paper dark:bg-moss "
-                            <> "shadow-slider dark:shadow-none "
-                            <> "transition-all duration-[350ms] "
-                            <> case props.dark {
-                              True -> "translate-x-[32px] rotate-[120deg]"
-                              False -> "translate-x-0 rotate-0"
-                            },
-                          ),
-                        ],
-                        [
-                          case props.dark {
-                            True ->
-                              moon_icon([
-                                attribute.class("text-brand p-1 w-full"),
-                              ])
-                            False ->
-                              sun_icon([
-                                attribute.class("text-leaf-deep p-1 w-full"),
-                              ])
-                          },
-                        ],
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+              html.div([attribute.class("hidden md:flex")], [
+                theme_toggle(props),
+              ]),
             ],
           ),
         ],
       ),
     ],
   )
+}
+
+fn theme_toggle(props: NavbarProps(msg)) -> Element(msg) {
+  html.label([attribute.class("flex items-center cursor-pointer")], [
+    html.div(
+      [
+        attribute.class(
+          "h-[32px] w-[64px] p-[2px] overflow-hidden rounded-full "
+          <> "bg-paper dark:bg-pine "
+          <> "shadow-neu-switch "
+          <> "dark:shadow-dark-neu-switch",
+        ),
+      ],
+      [
+        html.input([
+          attribute.type_("checkbox"),
+          attribute.name("check"),
+          attribute.value("check"),
+          attribute.checked(props.dark),
+          attribute.class("hidden peer"),
+          event.on_click(props.toggle_dark),
+        ]),
+        html.div(
+          [
+            attribute.class(
+              "top-0 left-0 h-full w-[28px] rounded-full "
+              <> "bg-paper dark:bg-moss "
+              <> "shadow-slider dark:shadow-none "
+              <> "transition-all duration-[350ms] "
+              <> case props.dark {
+                True -> "translate-x-[32px] rotate-[120deg]"
+                False -> "translate-x-0 rotate-0"
+              },
+            ),
+          ],
+          [
+            case props.dark {
+              True ->
+                moon_icon([
+                  attribute.class("text-brand p-1 w-full"),
+                ])
+              False ->
+                sun_icon([
+                  attribute.class("text-leaf-deep p-1 w-full"),
+                ])
+            },
+          ],
+        ),
+      ],
+    ),
+  ])
 }
 
 fn moon_icon(attrs: List(Attribute(msg))) -> Element(msg) {
