@@ -9,9 +9,11 @@ pub fn view(children: ContainerProps(a)) -> Element(a) {
   html.div(
     [
       attribute.class(
-        "mt-3 min-h-12 w-full rounded-xl p-4 "
-        <> "bg-paper dark:bg-pine "
-        <> "shadow-neu dark:shadow-dark-neu text-moss dark:text-sage "
+        "w-full rounded-2xl px-5 py-4 "
+        <> "bg-surface-light dark:bg-surface-dark "
+        <> "border border-white/60 dark:border-white/[0.05] "
+        <> "shadow-neu dark:shadow-dark-neu "
+        <> "text-muted-light dark:text-muted-dark "
         <> "transition-all duration-300",
       ),
     ],

@@ -22,21 +22,63 @@ fn posts() -> List(Post) {
 }
 
 pub fn view() -> Element(a) {
-  html.div([attribute.class("pt-5")], [
-    html.div([attribute.class("mb-6")], [
-      html.h1(
-        [
-          attribute.class("text-3xl font-bold text-leaf-deep dark:text-brand"),
-        ],
-        [html.text("Log")],
-      ),
-      html.p([attribute.class("mt-2 text-moss dark:text-sage")], [
-        html.text(
-          "Notes on software, side projects, and everything in between.",
+  html.main([attribute.class("flex-1 py-7 space-y-8")], [
+    html.header(
+      [
+        attribute.class(
+          "rounded-2xl p-6 sm:p-8 "
+          <> "bg-surface-light dark:bg-surface-dark "
+          <> "border border-white/60 dark:border-white/[0.05] "
+          <> "shadow-neu dark:shadow-dark-neu "
+          <> "transition-all duration-300",
         ),
-      ]),
-    ]),
-    html.div([attribute.class("space-y-4")], list.map(posts(), post_view)),
+      ],
+      [
+        html.span(
+          [
+            attribute.class(
+              "inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold "
+              <> "bg-recessed-light dark:bg-recessed-dark "
+              <> "text-brand-deep dark:text-brand "
+              <> "border border-brand-deep/25 dark:border-brand/30 "
+              <> "shadow-neu-inner dark:shadow-dark-neu-inner",
+            ),
+          ],
+          [
+            html.span(
+              [
+                attribute.class(
+                  "h-1.5 w-1.5 rounded-full bg-brand-deep dark:bg-brand",
+                ),
+              ],
+              [],
+            ),
+            html.text("Field Notes"),
+          ],
+        ),
+        html.h1(
+          [
+            attribute.class(
+              "mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-ink dark:text-chalk",
+            ),
+          ],
+          [html.text("Log")],
+        ),
+        html.p(
+          [
+            attribute.class(
+              "mt-2 text-sm sm:text-base text-muted-light dark:text-muted-dark",
+            ),
+          ],
+          [
+            html.text(
+              "Notes on software, side projects, and everything in between.",
+            ),
+          ],
+        ),
+      ],
+    ),
+    html.div([attribute.class("space-y-5")], list.map(posts(), post_view)),
   ])
 }
 
@@ -51,7 +93,9 @@ fn post_view(post: Post) -> Element(a) {
   html.article(
     [
       attribute.class(
-        "rounded-xl p-5 bg-paper dark:bg-pine "
+        "rounded-2xl p-6 sm:p-7 "
+        <> "bg-surface-light dark:bg-surface-dark "
+        <> "border border-white/60 dark:border-white/[0.05] "
         <> "shadow-neu dark:shadow-dark-neu "
         <> "transition-all duration-300",
       ),
@@ -59,13 +103,13 @@ fn post_view(post: Post) -> Element(a) {
     [
       html.div(
         [
-          attribute.class("flex flex-wrap items-baseline justify-between gap-2"),
+          attribute.class("flex flex-wrap items-center justify-between gap-3"),
         ],
         [
           html.h2(
             [
               attribute.class(
-                "text-xl font-bold text-leaf-deep dark:text-brand",
+                "text-xl font-bold tracking-tight text-ink dark:text-chalk",
               ),
             ],
             [html.text(post.title)],
@@ -73,8 +117,11 @@ fn post_view(post: Post) -> Element(a) {
           html.span(
             [
               attribute.class(
-                "text-xs font-semibold uppercase tracking-wide "
-                <> "text-moss dark:text-sage",
+                "rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wide "
+                <> "bg-recessed-light dark:bg-recessed-dark "
+                <> "text-brand-deep dark:text-brand "
+                <> "border border-brand-deep/25 dark:border-brand/30 "
+                <> "shadow-neu-inner dark:shadow-dark-neu-inner",
               ),
             ],
             [html.text(post.date)],
@@ -82,7 +129,11 @@ fn post_view(post: Post) -> Element(a) {
         ],
       ),
       html.div(
-        [attribute.class("mt-3 space-y-2 text-ink dark:text-chalk")],
+        [
+          attribute.class(
+            "mt-4 space-y-3 text-sm sm:text-[15px] text-muted-light dark:text-muted-dark",
+          ),
+        ],
         paragraphs,
       ),
     ],

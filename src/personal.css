@@ -4,41 +4,58 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Forest palette anchors */
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Neumorphism Dark Emerald palette */
   --color-brand: #2ecc71;
-  --color-leaf: #429966;
-  --color-moss: #406650;
-  --color-pine: #2a332e;
-  --color-forest: #27332c;
+  --color-brand-bright: #45e088;
+  --color-brand-deep: #1e9652;
 
-  /* Derived tints and shades for contrast and light mode */
-  --color-leaf-deep: #267a4b;
-  --color-leaf-bright: #6fbf8e;
-  --color-mist: #dce7df;
-  --color-paper: #e4ede7;
-  --color-ink: #1e2a22;
-  --color-chalk: #e6f0e9;
-  --color-sage: #a9c4b2;
+  /* Dark mode slate anchors */
+  --color-canvas-dark: #161d21;
+  --color-surface-dark: #1e272c;
+  --color-recessed-dark: #151c20;
+  --color-chalk: #f1f5f7;
+  --color-muted-dark: #94a3ad;
 
-  /* Neumorphism shadows derived from Mist/Moss (light) and Pine/Forest (dark) */
-  --shadow-neu: 6px 6px 12px rgba(146, 170, 155, 0.65), -4px -4px 8px rgba(255, 255, 255, 1), -10px -10px 20px rgba(255, 255, 255, 0.7);
-  --shadow-neu-inner: inset 4px 4px 8px rgba(146, 170, 155, 0.75), inset -4px -4px 8px rgba(255, 255, 255, 0.95);
-  --shadow-dark-neu: 6px 6px 12px rgba(15, 21, 17, 0.8), -5px -5px 10px rgba(64, 89, 74, 0.5);
-  --shadow-dark-neu-inner: inset 4px 4px 8px rgba(15, 21, 17, 0.85), inset -3px -3px 7px rgba(64, 89, 74, 0.5);
-  --shadow-neu-switch: inset 3px 3px 6px rgba(146, 170, 155, 0.8), inset -3px -3px 6px rgba(255, 255, 255, 0.95);
-  --shadow-dark-neu-switch: inset 3px 3px 6px rgba(15, 21, 17, 0.85), inset -3px -3px 6px rgba(64, 89, 74, 0.5);
-  --shadow-slider: 2px 2px 5px rgba(64, 102, 80, 0.35), -2px -2px 5px rgba(255, 255, 255, 0.9);
+  /* Light mode balanced slate-mist anchors (no stark pure white) */
+  --color-canvas-light: #e2e8ed;
+  --color-surface-light: #eaf0f4;
+  --color-recessed-light: #d7e0e6;
+  --color-ink: #161d21;
+  --color-muted-light: #4e606b;
+
+  /* Soft dual neumorphic shadows — Dark */
+  --shadow-dark-neu: 8px 8px 18px rgba(10, 14, 17, 0.65), -6px -6px 14px rgba(43, 55, 63, 0.42);
+  --shadow-dark-neu-sm: 4px 4px 10px rgba(10, 14, 17, 0.62), -3px -3px 8px rgba(43, 55, 63, 0.38);
+  --shadow-dark-neu-inner: inset 5px 5px 10px rgba(10, 14, 17, 0.68), inset -4px -4px 9px rgba(43, 55, 63, 0.38);
+  --shadow-dark-neu-switch: inset 3px 3px 7px rgba(10, 14, 17, 0.72), inset -3px -3px 6px rgba(43, 55, 63, 0.4);
+
+  /* Soft dual neumorphic shadows — Light (subtle, max 5px, with gentle top depth) */
+  --shadow-neu: 3px 3px 5px rgba(154, 169, 182, 0.34), 0 -2px 5px rgba(154, 169, 182, 0.16), -2px -2px 5px rgba(255, 255, 255, 0.75);
+  --shadow-neu-sm: 2px 2px 5px rgba(154, 169, 182, 0.32), 0 -1px 4px rgba(154, 169, 182, 0.16), -2px -2px 4px rgba(255, 255, 255, 0.72);
+  --shadow-neu-inner: inset 2px 3px 5px rgba(154, 169, 182, 0.36), inset 0 -1px 3px rgba(154, 169, 182, 0.12), inset -2px -2px 5px rgba(255, 255, 255, 0.72);
+  --shadow-neu-switch: inset 2px 2px 4px rgba(154, 169, 182, 0.36), inset -2px -2px 4px rgba(255, 255, 255, 0.72);
+
+  /* Accent glows & slider */
+  --shadow-emerald: 0 0 18px rgba(46, 204, 113, 0.28);
+  --shadow-emerald-sm: 0 0 10px rgba(46, 204, 113, 0.45);
+  --shadow-slider: 1px 1px 4px rgba(22, 29, 33, 0.16), -1px -1px 4px rgba(255, 255, 255, 0.72);
 }
 
 @layer base {
-  /* Keep the canvas outside the app in sync with the active theme. */
   html {
-    background-color: var(--color-forest);
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas-dark);
     color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   html:has(.light) {
-    background-color: var(--color-mist);
+    background-color: var(--color-canvas-light);
     color-scheme: light;
   }
 }

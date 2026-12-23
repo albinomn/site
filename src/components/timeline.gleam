@@ -53,12 +53,33 @@ pub fn view() -> Element(a) {
 
   let last_index = list.length(experiences) - 1
 
-  html.div([attribute.class("w-full py-6")], [
-    html.div(
-      [attribute.class("relative")],
-      list.index_map(experiences, fn(experience, index) {
-        career.view(experience, index == 0, index == last_index)
-      }),
-    ),
-  ])
+  html.section(
+    [attribute.id("experience"), attribute.class("w-full space-y-5")],
+    [
+      html.div([attribute.class("flex items-baseline justify-between gap-4")], [
+        html.h2(
+          [
+            attribute.class(
+              "text-lg sm:text-xl font-bold tracking-tight text-ink dark:text-chalk",
+            ),
+          ],
+          [element.text("Experience")],
+        ),
+        html.span(
+          [
+            attribute.class(
+              "text-xs font-semibold uppercase tracking-wider text-brand-deep dark:text-brand",
+            ),
+          ],
+          [element.text("2019 – Present")],
+        ),
+      ]),
+      html.div(
+        [attribute.class("relative")],
+        list.index_map(experiences, fn(experience, index) {
+          career.view(experience, index == 0, index == last_index)
+        }),
+      ),
+    ],
+  )
 }

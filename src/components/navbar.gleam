@@ -8,6 +8,8 @@ pub opaque type NavbarProps(msg) {
   NavbarProps(
     toggle_dark: msg,
     toggle_menu: msg,
+    go_home: msg,
+    go_log: msg,
     dark: Bool,
     open_menu: Bool,
     log_page: Bool,
@@ -20,200 +22,259 @@ pub fn new(
   log_page: Bool,
   toggle_dark: msg,
   toggle_menu: msg,
+  go_home: msg,
+  go_log: msg,
 ) -> NavbarProps(msg) {
-  NavbarProps(toggle_dark, toggle_menu, dark, open_menu, log_page)
+  NavbarProps(
+    toggle_dark,
+    toggle_menu,
+    go_home,
+    go_log,
+    dark,
+    open_menu,
+    log_page,
+  )
 }
 
 pub fn view(props: NavbarProps(msg)) -> Element(msg) {
   html.nav(
     [
       attribute.class(
-        "w-full rounded-xl p-4 md:flex md:justify-between md:items-center "
-        <> "bg-paper dark:bg-pine "
+        "w-full shrink-0 rounded-2xl px-5 py-2.5 "
+        <> "bg-surface-light dark:bg-surface-dark "
+        <> "border border-white/60 dark:border-white/[0.05] "
         <> "shadow-neu dark:shadow-dark-neu "
         <> "transition-all duration-300",
       ),
     ],
     [
-      // Logo section
-      html.div([attribute.class("flex justify-between items-center gap-4")], [
+      html.div([attribute.class("flex items-center justify-between gap-4")], [
+        // Brand wordmark
         html.a(
           [
             attribute.href("/"),
+            event.on_click(props.go_home) |> event.prevent_default,
             attribute.class(
-              "text-xl md:text-2xl font-bold tracking-tight whitespace-nowrap "
+              "text-lg font-bold tracking-tight whitespace-nowrap "
               <> "text-ink dark:text-chalk "
-              <> "hover:opacity-80 transition-opacity",
+              <> "hover:opacity-85 transition-opacity",
             ),
           ],
           [
             html.span([], [element.text("albinomn")]),
-            html.span([attribute.class("text-leaf-deep dark:text-brand")], [
+            html.span([attribute.class("text-brand-deep dark:text-brand")], [
               element.text(".dev"),
             ]),
           ],
         ),
+        // Desktop center navigation links (neumorphic buttons, pressed when active/clicked)
+        html.div([attribute.class("hidden md:flex items-center gap-2.5")], [
+          nav_link("/", "Home", !props.log_page, props.go_home),
+          nav_link("/log", "Log", props.log_page, props.go_log),
+        ]),
+        // Desktop right controls
+        html.div([attribute.class("hidden md:flex items-center")], [
+          theme_toggle(props),
+        ]),
+        // Mobile right controls
         html.div([attribute.class("flex items-center gap-3 md:hidden")], [
           theme_toggle(props),
-          html.label(
-            [attribute.class("w-10 h-7 cursor-pointer md:hidden relative ")],
-            [
-              html.input([
-                attribute.type_("checkbox"),
-                attribute.id("burguer"),
-                attribute.class("hidden peer"),
-                event.on_click(props.toggle_menu),
-              ]),
-              html.span(
-                [
-                  attribute.class(
-                    "absolute h-[2px] w-full bg-leaf-deep dark:bg-brand rounded-full transition-all duration-300 ease-in-out "
-                    <> "origin-[left_center] "
-                    <> "peer-checked:rotate-45 peer-checked:-translate-y-[3px]",
-                  ),
-                ],
-                [],
-              ),
-              html.span(
-                [
-                  attribute.class(
-                    "absolute h-[2px] w-full bg-leaf-deep dark:bg-brand rounded-full left-0 transition-all rotate-0 duration-300 ease-in-out "
-                    <> "top-1/2 -translate-y-1/2 origin-[left_center] "
-                    <> "peer-checked:opacity-0 peer-checked:w-0",
-                  ),
-                ],
-                [],
-              ),
-              html.span(
-                [
-                  attribute.class(
-                    "absolute h-[2px] w-full bg-leaf-deep dark:bg-brand rounded-full transition-all duration-300 ease-in-out "
-                    <> "top-full -translate-y-full origin-[left_center] "
-                    <> "peer-checked:-rotate-45 peer-checked:-translate-y-[3px]",
-                  ),
-                ],
-                [],
-              ),
-            ],
-          ),
+          mobile_menu_button(props),
         ]),
       ]),
-      // Links section
+      // Mobile collapsible drawer
       html.div(
         [
           attribute.class(
-            "flex-col justify-center items-center md:block md:h-full ",
+            "md:hidden overflow-hidden transition-all duration-300 "
+            <> case props.open_menu {
+              True ->
+                "max-h-72 mt-3 pt-3 border-t border-ink/10 dark:border-white/[0.06]"
+              False -> "max-h-0"
+            },
           ),
         ],
         [
-          html.div(
-            [
-              attribute.class(
-                "flex items-center md:gap-4 md:h-12 font-medium "
-                <> "text-ink "
-                <> "dark:text-chalk "
-                <> "transition-all duration-300 md:overflow-visible "
-                <> case props.open_menu {
-                  True -> "h-12"
-                  False -> "h-0 overflow-hidden"
-                },
-              ),
-            ],
-            [
-              // html.button(
-              //   [
-              //     attribute.class(
-              //       "rounded-md py-1 px-3 uppercase "
-              //       <> "shadow-neu active:shadow-neu-inner "
-              //       <> "dark:shadow-dark-neu dark:active:shadow-dark-neu-inner "
-              //       <> "w-full",
-              //     ),
-              //   ],
-              //   [icon.github_logo([attribute.class("w-2")])],
-              // ),
-              html.a(
-                [
-                  attribute.href(case props.log_page {
-                    True -> "/"
-                    False -> "/log"
-                  }),
-                  attribute.class(
-                    "flex items-center justify-center rounded-xl py-1.5 px-5 uppercase cursor-pointer font-semibold "
-                    <> "bg-paper dark:bg-pine "
-                    <> "text-leaf-deep dark:text-brand "
-                    <> "hover:text-forest dark:hover:text-leaf-bright "
-                    <> "shadow-neu active:shadow-neu-inner "
-                    <> "dark:shadow-dark-neu dark:active:shadow-dark-neu-inner "
-                    <> "transition-all w-full",
-                  ),
-                ],
-                [
-                  element.text(case props.log_page {
-                    True -> "Home"
-                    False -> "Log"
-                  }),
-                ],
-              ),
-              html.div([attribute.class("hidden md:flex")], [
-                theme_toggle(props),
-              ]),
-            ],
-          ),
+          html.div([attribute.class("flex flex-col gap-3 px-2 pt-1 pb-2.5")], [
+            mobile_nav_link("/", "Home", !props.log_page, props.go_home),
+            mobile_nav_link("/log", "Log", props.log_page, props.go_log),
+          ]),
         ],
       ),
     ],
   )
 }
 
-fn theme_toggle(props: NavbarProps(msg)) -> Element(msg) {
-  html.label([attribute.class("flex items-center cursor-pointer")], [
-    html.div(
-      [
-        attribute.class(
-          "h-[32px] w-[64px] p-[2px] overflow-hidden rounded-full "
-          <> "bg-paper dark:bg-pine "
-          <> "shadow-neu-switch "
-          <> "dark:shadow-dark-neu-switch",
-        ),
-      ],
-      [
-        html.input([
-          attribute.type_("checkbox"),
-          attribute.name("check"),
-          attribute.value("check"),
-          attribute.checked(props.dark),
-          attribute.class("hidden peer"),
-          event.on_click(props.toggle_dark),
-        ]),
-        html.div(
+fn nav_link(
+  href: String,
+  label: String,
+  active: Bool,
+  on_navigate: msg,
+) -> Element(msg) {
+  let state_classes = case active {
+    True ->
+      "text-brand-deep dark:text-brand font-semibold "
+      <> "bg-recessed-light dark:bg-recessed-dark "
+      <> "shadow-neu-inner dark:shadow-dark-neu-inner"
+    False ->
+      "text-ink/80 dark:text-chalk/85 font-semibold "
+      <> "bg-surface-light dark:bg-surface-dark "
+      <> "shadow-neu-sm dark:shadow-dark-neu-sm "
+      <> "hover:text-brand-deep dark:hover:text-brand "
+      <> "active:translate-y-[0.5px] "
+      <> "active:bg-recessed-light dark:active:bg-recessed-dark "
+      <> "active:text-brand-deep dark:active:text-brand "
+      <> "active:shadow-neu-inner dark:active:shadow-dark-neu-inner"
+  }
+
+  html.a(
+    [
+      attribute.href(href),
+      event.on_click(on_navigate) |> event.prevent_default,
+      attribute.class(
+        "inline-flex items-center justify-center rounded-xl px-4 py-1.5 text-xs uppercase tracking-wider "
+        <> "transition-all duration-150 select-none "
+        <> state_classes,
+      ),
+    ],
+    [element.text(label)],
+  )
+}
+
+fn mobile_nav_link(
+  href: String,
+  label: String,
+  active: Bool,
+  on_navigate: msg,
+) -> Element(msg) {
+  let state_classes = case active {
+    True ->
+      "text-brand-deep dark:text-brand bg-recessed-light dark:bg-recessed-dark "
+      <> "shadow-neu-inner dark:shadow-dark-neu-inner"
+    False ->
+      "text-ink dark:text-chalk bg-surface-light dark:bg-surface-dark "
+      <> "shadow-neu-sm dark:shadow-dark-neu-sm "
+      <> "active:bg-recessed-light dark:active:bg-recessed-dark "
+      <> "active:text-brand-deep dark:active:text-brand "
+      <> "active:shadow-neu-inner dark:active:shadow-dark-neu-inner"
+  }
+
+  html.a(
+    [
+      attribute.href(href),
+      event.on_click(on_navigate) |> event.prevent_default,
+      attribute.class(
+        "w-full text-center rounded-xl py-2.5 px-4 text-xs uppercase tracking-wider font-semibold "
+        <> "transition-all duration-200 select-none "
+        <> state_classes,
+      ),
+    ],
+    [element.text(label)],
+  )
+}
+
+fn mobile_menu_button(props: NavbarProps(msg)) -> Element(msg) {
+  html.button(
+    [
+      attribute.type_("button"),
+      attribute.attribute("aria-label", "Toggle navigation menu"),
+      attribute.attribute("aria-expanded", case props.open_menu {
+        True -> "true"
+        False -> "false"
+      }),
+      event.on_click(props.toggle_menu),
+      attribute.class(
+        "flex h-9 w-9 items-center justify-center rounded-xl cursor-pointer "
+        <> "bg-surface-light dark:bg-surface-dark "
+        <> "border border-white/60 dark:border-white/[0.05] "
+        <> "shadow-neu-sm dark:shadow-dark-neu-sm "
+        <> "active:shadow-neu-inner dark:active:shadow-dark-neu-inner "
+        <> "transition-all duration-200",
+      ),
+    ],
+    [
+      html.div([attribute.class("relative w-4 h-3.5")], [
+        html.span(
           [
             attribute.class(
-              "top-0 left-0 h-full w-[28px] rounded-full "
-              <> "bg-paper dark:bg-moss "
-              <> "shadow-slider dark:shadow-none "
-              <> "transition-all duration-[350ms] "
-              <> case props.dark {
-                True -> "translate-x-[32px] rotate-[120deg]"
-                False -> "translate-x-0 rotate-0"
+              "absolute left-0 h-[2px] w-full rounded-full bg-brand-deep dark:bg-brand "
+              <> "transition-all duration-300 "
+              <> case props.open_menu {
+                True -> "top-1/2 -translate-y-1/2 rotate-45"
+                False -> "top-0"
               },
             ),
           ],
-          [
-            case props.dark {
-              True ->
-                moon_icon([
-                  attribute.class("text-brand p-1 w-full"),
-                ])
-              False ->
-                sun_icon([
-                  attribute.class("text-leaf-deep p-1 w-full"),
-                ])
-            },
-          ],
+          [],
         ),
-      ],
-    ),
-  ])
+        html.span(
+          [
+            attribute.class(
+              "absolute left-0 top-1/2 -translate-y-1/2 h-[2px] w-full rounded-full "
+              <> "bg-brand-deep dark:bg-brand transition-all duration-300 "
+              <> case props.open_menu {
+                True -> "opacity-0 scale-x-0"
+                False -> "opacity-100"
+              },
+            ),
+          ],
+          [],
+        ),
+        html.span(
+          [
+            attribute.class(
+              "absolute left-0 h-[2px] w-full rounded-full bg-brand-deep dark:bg-brand "
+              <> "transition-all duration-300 "
+              <> case props.open_menu {
+                True -> "top-1/2 -translate-y-1/2 -rotate-45"
+                False -> "bottom-0"
+              },
+            ),
+          ],
+          [],
+        ),
+      ]),
+    ],
+  )
+}
+
+fn theme_toggle(props: NavbarProps(msg)) -> Element(msg) {
+  html.button(
+    [
+      attribute.type_("button"),
+      attribute.attribute("aria-label", "Toggle color theme"),
+      event.on_click(props.toggle_dark),
+      attribute.class(
+        "flex items-center cursor-pointer h-[30px] w-[56px] p-[3px] rounded-full "
+        <> "bg-recessed-light dark:bg-recessed-dark "
+        <> "border border-white/40 dark:border-white/[0.04] "
+        <> "shadow-neu-switch dark:shadow-dark-neu-switch "
+        <> "transition-all duration-300",
+      ),
+    ],
+    [
+      html.div(
+        [
+          attribute.class(
+            "flex items-center justify-center h-[24px] w-[24px] rounded-full "
+            <> "bg-surface-light dark:bg-surface-dark "
+            <> "shadow-slider dark:shadow-dark-neu-sm "
+            <> "transition-all duration-[350ms] ease-in-out "
+            <> case props.dark {
+              True -> "translate-x-[26px] rotate-[120deg]"
+              False -> "translate-x-0 rotate-0"
+            },
+          ),
+        ],
+        [
+          case props.dark {
+            True -> moon_icon([attribute.class("text-brand w-3.5 h-3.5")])
+            False -> sun_icon([attribute.class("text-brand-deep w-3.5 h-3.5")])
+          },
+        ],
+      ),
+    ],
+  )
 }
 
 fn moon_icon(attrs: List(Attribute(msg))) -> Element(msg) {
@@ -228,7 +289,7 @@ fn moon_icon(attrs: List(Attribute(msg))) -> Element(msg) {
       svg.path([
         attribute.attribute(
           "d",
-          "M2.89998 0.499976C2.89998 0.279062 2.72089 0.0999756 2.49998 0.0999756C2.27906 0.0999756 2.09998 0.279062 2.09998 0.499976V1.09998H1.49998C1.27906 1.09998 1.09998 1.27906 1.09998 1.49998C1.09998 1.72089 1.27906 1.89998 1.49998 1.89998H2.09998V2.49998C2.09998 2.72089 2.27906 2.89998 2.49998 2.89998C2.72089 2.89998 2.89998 2.72089 2.89998 2.49998V1.89998H3.49998C3.72089 1.89998 3.89998 1.72089 3.89998 1.49998C3.89998 1.27906 3.72089 1.09998 3.49998 1.09998H2.89998V0.499976ZM5.89998 3.49998C5.89998 3.27906 5.72089 3.09998 5.49998 3.09998C5.27906 3.09998 5.09998 3.27906 5.09998 3.49998V4.09998H4.49998C4.27906 4.09998 4.09998 4.27906 4.09998 4.49998C4.09998 4.72089 4.27906 4.89998 4.49998 4.89998H5.09998V5.49998C5.09998 5.72089 5.27906 5.89998 5.49998 5.89998C5.72089 5.89998 5.89998 5.72089 5.89998 5.49998V4.89998H6.49998C6.72089 4.89998 6.89998 4.72089 6.89998 4.49998C6.89998 4.27906 6.72089 4.09998 6.49998 4.09998H5.89998V3.49998ZM1.89998 6.49998C1.89998 6.27906 1.72089 6.09998 1.49998 6.09998C1.27906 6.09998 1.09998 6.27906 1.09998 6.49998V7.09998H0.499976C0.279062 7.09998 0.0999756 7.27906 0.0999756 7.49998C0.0999756 7.72089 0.279062 7.89998 0.499976 7.89998H1.09998V8.49998C1.09998 8.72089 1.27906 8.89998 1.49998 8.89998C1.72089 8.89998 1.89998 8.72089 1.89998 8.49998V7.89998H2.49998C2.72089 7.89998 2.89998 7.72089 2.89998 7.49998C2.89998 7.27906 2.72089 7.09998 2.49998 7.09998H1.89998V6.49998ZM9.69665 1.15836C9.53277 1.10665 9.35479 1.1695 9.25918 1.31286C9.16357 1.45622 9.17313 1.64488 9.28268 1.77807C9.99776 2.64733 10.4271 3.76045 10.4271 4.97498C10.4271 7.75251 8.17545 10.0042 5.39792 10.0042C4.18339 10.0042 3.07027 9.57482 2.20101 8.85974C2.06782 8.75019 1.87916 8.74063 1.7358 8.83624C1.59244 8.93185 1.52959 9.10983 1.5813 9.27371C2.39051 11.8384 4.78973 13.7 7.62498 13.7C11.1243 13.7 13.9612 10.8631 13.9612 7.36373C13.9612 4.52849 12.0996 2.12926 9.53495 1.32005L9.69665 1.15836ZM10.471 2.7433C12.028 3.69487 13.0612 5.40844 13.0612 7.36373C13.0612 10.3661 10.6274 12.8 7.62498 12.8C5.66969 12.8 3.95612 11.7668 3.00455 10.2098C3.73896 10.6537 4.59936 10.9042 5.39792 10.9042C8.67252 10.9042 11.3271 8.24958 11.3271 4.97498C11.3271 4.17642 11.0766 3.31602 10.6327 2.58161L10.471 2.7433Z",
+          "M2.89998 0.499976C2.89998 0.279062 2.72089 0.0999756 2.49998 0.0999756C2.27906 0.0999756 2.09998 0.279062 2.09998 0.499976V1.09998H1.49998C1.27906 1.09998 1.09998 1.27906 1.09998 1.49998C1.09998 1.72089 1.27906 1.89998 1.49998 1.89998H2.09998V2.49998C2.09998 2.72089 2.27906 2.89998 2.49998 2.89998C2.72089 2.89998 2.89998 2.72089 2.89998 2.49998V1.89998H3.49998C3.72089 1.89998 3.89998 1.72089 3.89998 1.49998C3.89998 1.27906 3.72089 1.09998 3.49998 1.09998H2.89998V0.499976ZM9.69665 1.15836C9.53277 1.10665 9.35479 1.1695 9.25918 1.31286C9.16357 1.45622 9.17313 1.64488 9.28268 1.77807C9.99776 2.64733 10.4271 3.76045 10.4271 4.97498C10.4271 7.75251 8.17545 10.0042 5.39792 10.0042C4.18339 10.0042 3.07027 9.57482 2.20101 8.85974C2.06782 8.75019 1.87916 8.74063 1.7358 8.83624C1.59244 8.93185 1.52959 9.10983 1.5813 9.27371C2.39051 11.8384 4.78973 13.7 7.62498 13.7C11.1243 13.7 13.9612 10.8631 13.9612 7.36373C13.9612 4.52849 12.0996 2.12926 9.53495 1.32005L9.69665 1.15836ZM10.471 2.7433C12.028 3.69487 13.0612 5.40844 13.0612 7.36373C13.0612 10.3661 10.6274 12.8 7.62498 12.8C5.66969 12.8 3.95612 11.7668 3.00455 10.2098C3.73896 10.6537 4.59936 10.9042 5.39792 10.9042C8.67252 10.9042 11.3271 8.24958 11.3271 4.97498C11.3271 4.17642 11.0766 3.31602 10.6327 2.58161L10.471 2.7433Z",
         ),
         attribute.attribute("fill", "currentColor"),
         attribute.attribute("fill-rule", "evenodd"),
