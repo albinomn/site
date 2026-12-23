@@ -462,32 +462,32 @@ fn compact_experience_panel() -> Element(a) {
     CompactRole(
       "Serrabits",
       "Fullstack Developer",
-      "2026 – Present · AWS, UX & CNC optimization",
+      "Jan 2026 – Present · AWS, UX & CNC optimization",
     ),
     CompactRole(
       "One Portaria",
       "Fullstack Developer",
-      "2025 · Remote Access & Frontend rewrite",
+      "Mar 2025 – Nov 2025 · Remote Access & Frontend rewrite",
     ),
     CompactRole(
       "Gazin Tech",
       "Sr. Fullstack",
-      "2021 – 2024 · E-commerce & Freight Engine",
+      "Mar 2021 – Oct 2024 · E-commerce & Freight Engine",
     ),
     CompactRole(
       "HartB / Globo",
       "Fullstack Developer",
-      "2020 · TV QR Code management",
+      "Nov 2020 – Dec 2020 · TV QR Code management",
     ),
     CompactRole(
       "Trade Technology",
       "Fullstack Developer",
-      "2019 – 2020 · Cognitive & RPA Solutions",
+      "Oct 2019 – Oct 2020 · Cognitive & RPA Solutions",
     ),
     CompactRole(
       "DevNinjas",
       "Jr. Fullstack",
-      "2019 · Node.js & React Native IoT",
+      "May 2019 – Sep 2019 · Node.js & React Native IoT",
     ),
   ]
 
