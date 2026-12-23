@@ -23,10 +23,7 @@ pub fn view() -> Element(a) {
 
   html.main(
     [
-      attribute.class(
-        "flex-1 min-h-0 flex flex-col justify-start lg:justify-center "
-        <> "pt-6 pb-4 lg:py-2",
-      ),
+      attribute.class("flex-1 min-h-0 flex flex-col pt-5 pb-3 lg:py-2"),
     ],
     [
       hero_split(image_src),
@@ -38,7 +35,7 @@ fn hero_split(image_src: String) -> Element(a) {
   html.section(
     [
       attribute.id("about"),
-      attribute.class("flex flex-col gap-4"),
+      attribute.class("my-auto flex flex-col gap-3"),
     ],
     [
       // Top section: stacked on mobile, photo (150px) & text block side by side from sm+
@@ -157,16 +154,16 @@ fn hero_split(image_src: String) -> Element(a) {
       html.div(
         [
           attribute.class(
-            "rounded-2xl p-4 "
+            "rounded-2xl p-3 "
             <> "bg-surface-light dark:bg-surface-dark "
             <> "border border-white/60 dark:border-white/[0.05] "
             <> "shadow-neu dark:shadow-dark-neu "
-            <> "grid grid-cols-1 md:grid-cols-12 gap-3.5",
+            <> "grid grid-cols-1 md:grid-cols-12 gap-3",
           ),
         ],
         [
           // Inner left: Tech Engine + Performance Gauge
-          html.div([attribute.class("md:col-span-6 flex flex-col gap-3")], [
+          html.div([attribute.class("md:col-span-6 flex flex-col gap-2.5")], [
             tech_engine_panel(),
             performance_panel(),
           ]),
@@ -197,7 +194,7 @@ fn tech_engine_panel() -> Element(a) {
   html.div(
     [
       attribute.class(
-        "rounded-xl p-3.5 "
+        "rounded-xl p-3 "
         <> "bg-recessed-light/60 dark:bg-recessed-dark/65 "
         <> "border border-white/50 dark:border-white/[0.04] "
         <> "shadow-neu-inner dark:shadow-dark-neu-inner",
@@ -207,7 +204,7 @@ fn tech_engine_panel() -> Element(a) {
       html.h2(
         [
           attribute.class(
-            "text-xs font-semibold tracking-wide text-ink dark:text-chalk mb-2.5",
+            "text-xs font-semibold tracking-wide text-ink dark:text-chalk mb-2",
           ),
         ],
         [element.text("Tech Engine")],
@@ -224,7 +221,7 @@ fn tech_chip(label: String) -> Element(a) {
   html.div(
     [
       attribute.class(
-        "flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-medium "
+        "flex items-center gap-2 rounded-lg px-2.5 py-1 text-xs font-medium "
         <> "bg-surface-light dark:bg-surface-dark "
         <> "text-ink dark:text-chalk "
         <> "border border-white/60 dark:border-white/[0.05] "
@@ -300,7 +297,7 @@ fn projects_card() -> Element(a) {
   html.div(
     [
       attribute.class(
-        "rounded-2xl p-3.5 "
+        "rounded-2xl p-3 "
         <> "bg-surface-light dark:bg-surface-dark "
         <> "border border-white/60 dark:border-white/[0.05] "
         <> "shadow-neu dark:shadow-dark-neu",
@@ -310,36 +307,33 @@ fn projects_card() -> Element(a) {
       html.div(
         [
           attribute.class(
-            "rounded-xl p-3 "
+            "rounded-xl p-2.5 "
             <> "bg-recessed-light/60 dark:bg-recessed-dark/65 "
             <> "border border-white/50 dark:border-white/[0.04] "
             <> "shadow-neu-inner dark:shadow-dark-neu-inner",
           ),
         ],
         [
+          html.div([attribute.class("flex items-center justify-between mb-2")], [
+            html.h2(
+              [
+                attribute.class(
+                  "text-xs font-semibold tracking-wide text-ink dark:text-chalk",
+                ),
+              ],
+              [element.text("Projects")],
+            ),
+            html.span(
+              [
+                attribute.class(
+                  "text-[10px] font-semibold uppercase tracking-wider text-brand-deep dark:text-brand",
+                ),
+              ],
+              [element.text("Featured")],
+            ),
+          ]),
           html.div(
-            [attribute.class("flex items-center justify-between mb-2.5")],
-            [
-              html.h2(
-                [
-                  attribute.class(
-                    "text-xs font-semibold tracking-wide text-ink dark:text-chalk",
-                  ),
-                ],
-                [element.text("Projects")],
-              ),
-              html.span(
-                [
-                  attribute.class(
-                    "text-[10px] font-semibold uppercase tracking-wider text-brand-deep dark:text-brand",
-                  ),
-                ],
-                [element.text("Featured")],
-              ),
-            ],
-          ),
-          html.div(
-            [attribute.class("grid grid-cols-1 sm:grid-cols-2 gap-2.5")],
+            [attribute.class("grid grid-cols-1 sm:grid-cols-2 gap-2")],
             list.map(projects, project_chip),
           ),
         ],
@@ -355,7 +349,7 @@ fn project_chip(item: ProjectItem) -> Element(a) {
       attribute.target("_blank"),
       attribute.rel("noopener noreferrer"),
       attribute.class(
-        "group flex items-center justify-between gap-3 rounded-lg px-3 py-2 cursor-pointer "
+        "group flex items-center justify-between gap-3 rounded-lg px-3 py-1.5 cursor-pointer "
         <> "bg-surface-light dark:bg-surface-dark "
         <> "border border-white/60 dark:border-white/[0.05] "
         <> "shadow-neu-sm dark:shadow-dark-neu-sm "
@@ -502,14 +496,14 @@ fn compact_experience_panel() -> Element(a) {
   html.div(
     [
       attribute.class(
-        "flex-1 rounded-xl p-3.5 "
+        "flex-1 rounded-xl p-3 "
         <> "bg-recessed-light/60 dark:bg-recessed-dark/65 "
         <> "border border-white/50 dark:border-white/[0.04] "
         <> "shadow-neu-inner dark:shadow-dark-neu-inner",
       ),
     ],
     [
-      html.div([attribute.class("flex items-center justify-between mb-2.5")], [
+      html.div([attribute.class("flex items-center justify-between mb-2")], [
         html.h2(
           [
             attribute.class(
@@ -566,7 +560,7 @@ fn compact_role_row(
         "relative pl-4 "
         <> case is_last {
           True -> "pb-0"
-          False -> "pb-2"
+          False -> "pb-1.5"
         },
       ),
     ],

@@ -6,7 +6,7 @@ pub fn view() -> Element(a) {
   html.footer(
     [
       attribute.class(
-        "w-full shrink-0 mt-auto pt-3.5 pb-0.5 border-t border-ink/10 dark:border-white/[0.06]",
+        "w-full shrink-0 mt-auto pt-2.5 pb-0 border-t border-ink/10 dark:border-white/[0.06]",
       ),
     ],
     [

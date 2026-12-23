@@ -147,7 +147,7 @@ pub fn view(model: Model) -> Element(Msg) {
         [
           attribute.class(
             "max-w-[1140px] flex flex-col mx-auto w-full px-4 sm:px-6 lg:px-8 "
-            <> "min-h-screen lg:min-h-0 lg:h-full py-4 sm:py-5 lg:py-5 "
+            <> "min-h-screen lg:min-h-0 lg:h-full py-3.5 sm:py-4 lg:py-3.5 "
             <> "text-ink dark:text-chalk",
           ),
         ],
