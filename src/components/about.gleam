@@ -41,10 +41,12 @@ fn hero_split(image_src: String) -> Element(a) {
       attribute.class("flex flex-col gap-4"),
     ],
     [
-      // Top section: photo (150px on desktop) & text block side by side on all sizes
+      // Top section: stacked on mobile, photo (150px) & text block side by side from sm+
       html.div(
         [
-          attribute.class("flex flex-row items-center gap-4 md:gap-7"),
+          attribute.class(
+            "flex flex-col sm:flex-row items-center gap-4 md:gap-7",
+          ),
         ],
         [
           html.div(
@@ -64,84 +66,91 @@ fn hero_split(image_src: String) -> Element(a) {
               ]),
             ],
           ),
-          html.div([attribute.class("min-w-0 flex-1 flex flex-col gap-2.5")], [
-            html.div(
-              [
-                attribute.class(
-                  "flex flex-wrap items-center justify-between gap-2",
-                ),
-              ],
-              [
-                html.div([attribute.class("space-y-0.5")], [
-                  html.h1(
-                    [
-                      attribute.class(
-                        "text-2xl sm:text-[28px] font-extrabold tracking-tight leading-tight "
-                        <> "text-ink dark:text-chalk",
-                      ),
-                    ],
-                    [element.text("Hey there! I’m Albino")],
+          html.div(
+            [
+              attribute.class(
+                "min-w-0 w-full flex-1 flex flex-col items-center sm:items-stretch gap-2.5 text-center sm:text-left",
+              ),
+            ],
+            [
+              html.div(
+                [
+                  attribute.class(
+                    "flex flex-col sm:flex-row sm:flex-wrap items-center sm:justify-between gap-2.5",
                   ),
-                  html.p(
-                    [
-                      attribute.class(
-                        "text-xs sm:text-sm font-medium text-muted-light dark:text-muted-dark",
-                      ),
-                    ],
-                    [element.text("Fullstack Developer & Speed Enthusiast")],
-                  ),
-                  html.p(
-                    [
-                      attribute.class(
-                        "text-xs font-medium text-brand-deep dark:text-brand",
-                      ),
-                    ],
-                    [
-                      element.text(
-                        "High-performance execution and AI orchestration.",
-                      ),
-                    ],
-                  ),
-                ]),
-                // Raised role pill
-                html.div(
-                  [
-                    attribute.class(
-                      "inline-flex items-center gap-2 self-start rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold "
-                      <> "bg-surface-light dark:bg-surface-dark "
-                      <> "text-ink dark:text-chalk "
-                      <> "border border-white/60 dark:border-white/[0.05] "
-                      <> "shadow-neu-sm dark:shadow-dark-neu-sm",
-                    ),
-                  ],
-                  [
-                    html.span(
+                ],
+                [
+                  html.div([attribute.class("space-y-0.5")], [
+                    html.h1(
                       [
                         attribute.class(
-                          "h-2 w-2 rounded-full bg-brand-deep dark:bg-brand shadow-emerald-sm",
+                          "text-2xl sm:text-[28px] font-extrabold tracking-tight leading-tight "
+                          <> "text-ink dark:text-chalk",
                         ),
                       ],
-                      [],
+                      [element.text("Hey there! I’m Albino")],
                     ),
-                    element.text("Serrabits · Fullstack Developer"),
-                  ],
-                ),
-              ],
-            ),
-            // Bio prose directly on canvas
-            html.p(
-              [
-                attribute.class(
-                  "text-sm leading-relaxed text-muted-light dark:text-muted-dark",
-                ),
-              ],
-              [
-                element.text(
-                  "A creator, problem-solver, and speed enthusiast who thrives on precision, performance, and pushing limits. Whether crafting seamless digital experiences, orchestrating AI agent workflows, or shaving seconds off a lap time, it’s all about rhythm, adaptability, and execution.",
-                ),
-              ],
-            ),
-          ]),
+                    html.p(
+                      [
+                        attribute.class(
+                          "text-xs sm:text-sm font-medium text-muted-light dark:text-muted-dark",
+                        ),
+                      ],
+                      [element.text("Fullstack Developer & Speed Enthusiast")],
+                    ),
+                    html.p(
+                      [
+                        attribute.class(
+                          "text-xs font-medium text-brand-deep dark:text-brand",
+                        ),
+                      ],
+                      [
+                        element.text(
+                          "High-performance execution and AI orchestration.",
+                        ),
+                      ],
+                    ),
+                  ]),
+                  // Raised role pill
+                  html.div(
+                    [
+                      attribute.class(
+                        "inline-flex items-center gap-2 self-center sm:self-start rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold "
+                        <> "bg-surface-light dark:bg-surface-dark "
+                        <> "text-ink dark:text-chalk "
+                        <> "border border-white/60 dark:border-white/[0.05] "
+                        <> "shadow-neu-sm dark:shadow-dark-neu-sm",
+                      ),
+                    ],
+                    [
+                      html.span(
+                        [
+                          attribute.class(
+                            "h-2 w-2 rounded-full bg-brand-deep dark:bg-brand shadow-emerald-sm",
+                          ),
+                        ],
+                        [],
+                      ),
+                      element.text("Serrabits · Fullstack Developer"),
+                    ],
+                  ),
+                ],
+              ),
+              // Bio prose directly on canvas
+              html.p(
+                [
+                  attribute.class(
+                    "text-sm leading-relaxed text-muted-light dark:text-muted-dark",
+                  ),
+                ],
+                [
+                  element.text(
+                    "A creator, problem-solver, and speed enthusiast who thrives on precision, performance, and pushing limits. Whether crafting seamless digital experiences, orchestrating AI agent workflows, or shaving seconds off a lap time, it’s all about rhythm, adaptability, and execution.",
+                  ),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
       // Bottom section: Unified elevated bento panel containing Tech Engine + Gauge (left) & Compact Timeline (right)
@@ -240,7 +249,7 @@ fn performance_panel() -> Element(a) {
   html.div(
     [
       attribute.class(
-        "flex-1 flex items-center gap-3 rounded-xl p-3 "
+        "flex-1 flex flex-col sm:flex-row items-start sm:items-center gap-3 rounded-xl p-3 "
         <> "bg-recessed-light/60 dark:bg-recessed-dark/65 "
         <> "border border-white/50 dark:border-white/[0.04] "
         <> "shadow-neu-inner dark:shadow-dark-neu-inner",

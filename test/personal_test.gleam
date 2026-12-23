@@ -45,13 +45,13 @@ pub fn toggle_mobile_menu_test() {
   |> should.equal(True)
 }
 
-pub fn navigate_to_log_closes_menu_test() {
+pub fn navigate_to_log_keeps_menu_open_test() {
   let model = personal.Model(personal.Home, True, True)
   let updated = personal.update(model, personal.Navigate(personal.Log))
   updated.page
   |> should.equal(personal.Log)
   updated.open_mobile_menu
-  |> should.equal(False)
+  |> should.equal(True)
 }
 
 pub fn path_changed_updates_page_test() {

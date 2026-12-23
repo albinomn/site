@@ -86,13 +86,13 @@ pub fn update(model: Model, msg: Msg) -> Model {
     Navigate(page) -> {
       let #(path, title) = route_meta(page)
       push_path(path, title)
-      Model(..model, page: page, open_mobile_menu: False)
+      Model(..model, page: page)
     }
     PathChanged(path) -> {
       let page = page_for_path(path)
       let #(_, title) = route_meta(page)
       set_title(title)
-      Model(..model, page: page, open_mobile_menu: False)
+      Model(..model, page: page)
     }
   }
 }
